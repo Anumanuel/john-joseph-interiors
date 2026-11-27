@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+.screenshots/
+*.log
+
+# Raw WhatsApp exports stay out of version control. Two of them are photos
+# of a registration document with bank / PAN details — never publish them.
+WhatsApp Image *.jpeg
+WhatsApp Image *.jpg
+
+# Carries another artist's watermark — kept locally only, not published.
+media/originals/3d-relief-leaf-vine-wall-sculpture.jpg

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Animation states & keyframes
+   Initial "hidden" states apply ONLY when JS is running (html.js) and are
+   cancelled by html.no-anim (fail-safe) and prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scroll-line {
+  0% {
+    transform: translateX(-101%);
+  }
+  55% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+/* --- pre-animation states (JS only) --- */
+.js [data-reveal='up'],
+.js [data-hero='fade'],
+.js [data-hero='nav'],
+.js .hero__tag,
+.js .work-card__inner {
+  opacity: 0;
+}
+.js [data-split],
+.js [data-hero-line],
+.js .preloader__mark,
+.js .preloader__word,
+.js .preloader__bottom {
+  visibility: hidden;
+}
+.js [data-reveal='clip'],
+.js .hero__media {
+  clip-path: inset(100% 0% 0% 0%);
+}
+.js [data-reveal='line'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* --- fail-safe + reduced motion: everything visible, nothing moves --- */
+.no-anim [data-reveal],
+.no-anim [data-hero],
+.no-anim [data-split],
+.no-anim [data-hero-line],
+.no-anim .hero__tag,
+.no-anim .hero__media,
+.no-anim .work-card__inner {
+  opacity: 1 !important;
+  visibility: visible !important;
+  clip-path: none !important;
+}
+.no-anim [data-reveal='line'] {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-hero],
+  .js [data-split],
+  .js [data-hero-line],
+  .js .hero__tag,
+  .js .hero__media,
+  .js .work-card__inner {
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
+  }
+  .js [data-reveal='line'] {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

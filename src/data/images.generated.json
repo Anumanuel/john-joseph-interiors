@@ -1,0 +1,245 @@
+{
+  "contemporary-linear-led-cove-ceiling": {
+    "w": 736,
+    "h": 1104,
+    "color": "#3d362f",
+    "widths": [
+      480,
+      736
+    ],
+    "dir": "/images/work"
+  },
+  "pop-false-ceiling-panel-moulding-medallion": {
+    "w": 735,
+    "h": 797,
+    "color": "#535353",
+    "widths": [
+      480,
+      735
+    ],
+    "dir": "/images/work"
+  },
+  "tray-ceiling-crown-moulding-cove-light": {
+    "w": 1600,
+    "h": 900,
+    "color": "#201912",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "dir": "/images/work"
+  },
+  "wall-mounted-prayer-unit-walnut-slats": {
+    "w": 735,
+    "h": 1103,
+    "color": "#5a5344",
+    "widths": [
+      480,
+      735
+    ],
+    "dir": "/images/work"
+  },
+  "wooden-slat-marble-prayer-corner": {
+    "w": 736,
+    "h": 981,
+    "color": "#4c4c4c",
+    "widths": [
+      480,
+      736
+    ],
+    "dir": "/images/work"
+  },
+  "wooden-cross-amber-glass-inlay": {
+    "w": 692,
+    "h": 970,
+    "color": "#282819",
+    "widths": [
+      480,
+      692
+    ],
+    "dir": "/images/work"
+  },
+  "backlit-led-light-box-display": {
+    "w": 840,
+    "h": 880,
+    "color": "#040404",
+    "widths": [
+      480,
+      800,
+      840
+    ],
+    "dir": "/images/work"
+  },
+  "courtyard-garden-hanging-planters-pebbles": {
+    "w": 694,
+    "h": 1068,
+    "color": "#707070",
+    "widths": [
+      480,
+      694
+    ],
+    "dir": "/images/work"
+  },
+  "residential-lawn-garden-topiary-hedges": {
+    "w": 720,
+    "h": 941,
+    "color": "#535a70",
+    "widths": [
+      480,
+      720
+    ],
+    "dir": "/images/work"
+  },
+  "natural-rock-waterfall-water-feature": {
+    "w": 736,
+    "h": 981,
+    "color": "#040404",
+    "widths": [
+      480,
+      736
+    ],
+    "dir": "/images/work"
+  },
+  "garden-granite-table-bench-seating": {
+    "w": 736,
+    "h": 1308,
+    "color": "#0b1204",
+    "widths": [
+      480,
+      736
+    ],
+    "dir": "/images/work"
+  },
+  "hand-painted-bluebirds-wall-art": {
+    "w": 1600,
+    "h": 1600,
+    "color": "#5a5a5a",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "dir": "/images/work"
+  },
+  "red-rose-acrylic-painting": {
+    "w": 1440,
+    "h": 1440,
+    "color": "#534c44",
+    "widths": [
+      480,
+      800,
+      1200,
+      1440
+    ],
+    "dir": "/images/work"
+  },
+  "3d-textured-landscape-wall-mural": {
+    "w": 1280,
+    "h": 960,
+    "color": "#44443d",
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ],
+    "dir": "/images/work"
+  },
+  "open-hands-painting-on-canvas": {
+    "w": 1004,
+    "h": 1186,
+    "color": "#0b0b0b",
+    "widths": [
+      480,
+      800,
+      1004
+    ],
+    "dir": "/images/work"
+  },
+  "3d-street-art-wall-mural": {
+    "w": 931,
+    "h": 1174,
+    "color": "#363d44",
+    "widths": [
+      480,
+      800,
+      931
+    ],
+    "dir": "/images/work"
+  },
+  "pencil-portrait-sketch": {
+    "w": 1512,
+    "h": 1512,
+    "color": "#707070",
+    "widths": [
+      480,
+      800,
+      1200,
+      1512
+    ],
+    "dir": "/images/work"
+  },
+  "stock-interior-material-samples": {
+    "w": 2400,
+    "h": 1600,
+    "color": "#5a5a53",
+    "widths": [
+      640,
+      1024,
+      1600,
+      2000
+    ],
+    "dir": "/images/stock"
+  },
+  "stock-architect-hands-floor-plan": {
+    "w": 2400,
+    "h": 3600,
+    "color": "#686861",
+    "widths": [
+      640,
+      1024,
+      1600,
+      2000
+    ],
+    "dir": "/images/stock"
+  },
+  "stock-craftsman-wall-finishing": {
+    "w": 2400,
+    "h": 3600,
+    "color": "#44443d",
+    "widths": [
+      640,
+      1024,
+      1600,
+      2000
+    ],
+    "dir": "/images/stock"
+  },
+  "stock-living-room-linear-ceiling-lights": {
+    "w": 2400,
+    "h": 1350,
+    "color": "#362f28",
+    "widths": [
+      640,
+      1024,
+      1600,
+      2000
+    ],
+    "dir": "/images/stock"
+  },
+  "stock-moody-interior-warm-cove-lighting": {
+    "w": 2400,
+    "h": 3600,
+    "color": "#040404",
+    "widths": [
+      640,
+      1024,
+      1600,
+      2000
+    ],
+    "dir": "/images/stock"
+  }
+}

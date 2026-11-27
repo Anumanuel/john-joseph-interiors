@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Title, description, canonical, Open Graph and JSON-LD are injected
+         from src/data/siteConfig.js by the `site-meta` plugin in vite.config.js -->
+    <!--site-meta-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      // Progressive enhancement: animations only hide content when JS runs.
+      // If the app never boots, `no-anim` reveals everything after 5s.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (sessionStorage.getItem('jj-intro-seen') || reduce) d.classList.add('intro-skip');
+          else d.classList.add('is-loading');
+        } catch (e) {
+          d.classList.add('intro-skip');
+        }
+        setTimeout(function () {
+          if (!window.__jjReady) {
+            d.classList.add('no-anim');
+            d.classList.remove('is-loading');
+          }
+        }, 5000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
