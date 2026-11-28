@@ -149,6 +149,20 @@ async function profilePlaceholder() {
   await sharp(buf).resize(800).webp({ quality: 80 }).toFile(path.join(dir, 'john-joseph-profile-placeholder.webp'));
 }
 
+// John's portrait for the About section (4:5). Crop trims a blurred passer-by
+// and a phone at the left edge and the table edge at the bottom.
+async function portrait() {
+  const src = P('media', 'originals', 'john-joseph-portrait.jpg');
+  if (!fs.existsSync(src)) return false;
+  const buf = await enhance(src, { crop: { left: 180, top: 0, width: 1760, height: 2200 }, con: 1.03, exp: -2, sat: 0.97, sharp: 0.5 });
+  const dir = P('public', 'images', 'profile');
+  fs.mkdirSync(dir, { recursive: true });
+  await sharp(buf).jpeg({ quality: 92, mozjpeg: true }).toFile(P('media', 'enhanced', 'john-joseph-portrait.jpg'));
+  await sharp(buf).resize(1200, 1500).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(dir, 'john-joseph-portrait.jpg'));
+  await sharp(buf).resize(1000, 1250).webp({ quality: 80 }).toFile(path.join(dir, 'john-joseph-portrait.webp'));
+  return true;
+}
+
 const only = process.argv[2];
 const manifest = {};
 const manifestPath = P('src', 'data', 'images.generated.json');
@@ -171,6 +185,9 @@ for (const [slug, o] of Object.entries(STOCK)) {
 if (!only || only === 'profile') {
   await profilePlaceholder();
   console.log('profile placeholder written');
+}
+if (!only || only === 'portrait') {
+  if (await portrait()) console.log('portrait written');
 }
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 console.log('manifest →', path.relative(root, manifestPath));

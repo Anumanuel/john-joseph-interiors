@@ -1,0 +1,11 @@
+# Only what the build needs is uploaded to Vercel.
+node_modules
+dist
+dist-ssr
+.screenshots
+.env*
+media
+# Raw photos in the project root (private documents, personal photos)
+/*.jpeg
+/*.jpg
+/*.png

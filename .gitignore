@@ -8,6 +8,13 @@ dist-ssr/
 # of a registration document with bank / PAN details — never publish them.
 WhatsApp Image *.jpeg
 WhatsApp Image *.jpg
+# Any other raw photos dropped in the project root (personal photos etc.)
+/*.jpeg
+/*.jpg
+/*.png
 
 # Carries another artist's watermark — kept locally only, not published.
 media/originals/3d-relief-leaf-vine-wall-sculpture.jpg
+
+.vercel
+.env*

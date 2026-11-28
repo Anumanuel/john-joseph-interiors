@@ -1,21 +1,54 @@
+import { MONOGRAM } from '../data/brand.js';
+
+export { MONOGRAM };
+
 /**
- * Brand mark: a tray ceiling seen in one-point perspective — an outer
- * frame, the recessed inner panel, and the four corner lines between them.
+ * JJ monogram — the brand mark (geometry in src/data/brand.js).
+ * Frame = bronze (--accent), letters = currentColor.
  */
-export function LogoMark({ size = 22, className = '', strokeWidth = 1.6 }) {
+export function Monogram({ size = 40, className = '', title }) {
+  const M = MONOGRAM;
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="1.8" y="1.8" width="28.4" height="28.4" stroke="currentColor" strokeWidth={strokeWidth} />
-      <rect x="10.5" y="10.5" width="11" height="11" stroke="currentColor" strokeWidth={strokeWidth} />
-      <path d="M1.8 1.8 10.5 10.5M30.2 1.8 21.5 10.5M30.2 30.2 21.5 21.5M1.8 30.2 10.5 21.5" stroke="currentColor" strokeWidth={strokeWidth} />
+    <svg
+      className={`monogram ${className}`}
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : 'true'}
+    >
+      <g className="monogram__frame" stroke="var(--accent, #C4A477)" strokeWidth="1.5">
+        <path d={M.frame} />
+        {M.ticks.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <g className="monogram__letters" stroke="currentColor" strokeLinecap="round">
+        {M.bars.map((d) => (
+          <path key={d} d={d} strokeWidth="1.6" />
+        ))}
+        {M.stems.map((d) => (
+          <path key={d} d={d} strokeWidth="3.6" />
+        ))}
+        {M.balls.map(([cx, cy]) => (
+          <circle key={cx} cx={cx} cy={cy} r="2.8" fill="currentColor" stroke="none" />
+        ))}
+      </g>
     </svg>
   );
 }
 
-export function Wordmark({ className = '' }) {
+/** Logo lockup: monogram + name + descriptor. */
+export function Lockup({ size = 40, className = '', sub = true }) {
   return (
-    <span className={`wordmark ${className}`}>
-      JOHN JOSEPH<span className="wordmark__dot">.</span>
+    <span className={`lockup ${className}`}>
+      <Monogram size={size} />
+      <span className="lockup__text">
+        <span className="lockup__name">JOHN JOSEPH</span>
+        {sub && <span className="lockup__sub">Interior &amp; Decorative Works</span>}
+      </span>
     </span>
   );
 }

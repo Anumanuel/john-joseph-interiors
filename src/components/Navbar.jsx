@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
 import { stopScroll, startScroll } from '../lib/smoothScroll.js';
-import { LogoMark, Wordmark, WhatsAppIcon } from './Icons.jsx';
+import { Lockup, WhatsAppIcon } from './Icons.jsx';
 import { siteConfig, telHref, whatsappHref, locationFull } from '../data/siteConfig.js';
 
 const LINKS = [
@@ -117,8 +117,7 @@ export default function Navbar() {
       <header className={cls}>
         <div className="nav__inner" data-hero="nav">
           <a href="#top" className="nav__brand" aria-label={`${siteConfig.fullName} — back to top`}>
-            <LogoMark className="nav__mark" />
-            <Wordmark />
+            <Lockup size={40} />
           </a>
           <nav className="nav__links" aria-label="Primary">
             <ul>

@@ -1,0 +1,15 @@
+{
+  "name": "John Joseph — Interior & Decorative Works",
+  "short_name": "John Joseph",
+  "description": "Ceiling designs, decorative wall finishes, prayer rooms, landscaping and hand-painted wall art in Irinjalakuda, Thrissur, Kerala.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10100F",
+  "theme_color": "#10100F",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

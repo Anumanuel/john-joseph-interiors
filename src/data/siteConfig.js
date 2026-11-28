@@ -33,12 +33,12 @@ export const siteConfig = {
   // As provided. Shown in the About section.
   experiencePeriod: 'May 2025 – 2026',
 
-  // Profile photo. To use John's real portrait, replace the file at this
-  // path (keep a 4:5 portrait crop, ~1200×1500) or point `src` elsewhere.
+  // Profile photo (4:5 portrait, ~1200×1500). Generated from
+  // media/originals/john-joseph-portrait.jpg by `npm run images`.
   profilePhoto: {
-    src: '/images/profile/john-joseph-profile-placeholder.jpg',
-    webp: '/images/profile/john-joseph-profile-placeholder.webp',
-    alt: 'Portrait of John Joseph',
+    src: '/images/profile/john-joseph-portrait.jpg',
+    webp: '/images/profile/john-joseph-portrait.webp',
+    alt: 'Portrait of John Joseph, seated, wearing a beige shirt',
   },
 
   /**
@@ -55,14 +55,19 @@ export const siteConfig = {
 
   seo: {
     // The live address (no trailing slash). Canonical + Open Graph URLs use
-    // it, and its path ('/john-joseph-interiors') becomes the build's base
-    // path. With a custom domain, change it to e.g. 'https://www.johnjoseph.in'.
-    siteUrl: 'https://anumanuel.github.io/john-joseph-interiors',
+    // it, and any path in it becomes the build's base path. With a custom
+    // domain, change it to e.g. 'https://www.johnjoseph.in'.
+    siteUrl: 'https://john-joseph-interiors.vercel.app',
     title: 'John Joseph — Interior & Decorative Works | Irinjalakuda, Thrissur',
     description:
       'Ceiling designs, decorative wall finishes, prayer rooms, landscaping and hand-painted wall art by John Joseph in Muriyad, Irinjalakuda, Thrissur, Kerala.',
     ogImage: '/og-image.jpg',
+    ogImageAlt: 'John Joseph — Interior & Decorative Works: JJ logo beside a contemporary linear LED cove ceiling',
     themeColor: '#10100F',
+    // Paste the content value from Google Search Console / Bing Webmaster
+    // Tools ("HTML tag" verification) to prove ownership. Leave empty if unused.
+    googleSiteVerification: '',
+    bingSiteVerification: '',
   },
 };
 

@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
 import { scrollToTarget } from '../lib/smoothScroll.js';
-import { LogoMark, WhatsAppIcon } from './Icons.jsx';
+import { Lockup, WhatsAppIcon } from './Icons.jsx';
 import { siteConfig, telHref, whatsappHref } from '../data/siteConfig.js';
 import { stockCredits } from '../data/services.js';
 
@@ -39,11 +39,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand footer__reveal">
-            <LogoMark size={30} className="footer__mark" />
-            <p>
-              <strong>{siteConfig.wordmark}</strong>
-              <span>{siteConfig.tagline}</span>
-            </p>
+            <Lockup size={64} className="lockup--lg" />
           </div>
 
           <div className="footer__col footer__reveal">

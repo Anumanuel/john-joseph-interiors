@@ -429,19 +429,31 @@ a:focus-visible .roll > span {
   align-items: center;
 }
 .preloader__mark {
-  width: clamp(92px, 11vw, 140px);
+  width: clamp(96px, 11vw, 136px);
   height: auto;
   overflow: visible;
 }
-.preloader__mark path {
+.pl-outer,
+.pl-diag {
   stroke: var(--accent);
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
 }
-.pl-light {
-  fill: var(--accent);
-  opacity: 0;
-  filter: drop-shadow(0 0 18px rgba(196, 164, 119, 0.75));
+.pl-letters {
+  color: var(--accent);
+}
+.pl-stem,
+.pl-bar {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.pl-stem {
+  stroke-width: 3.6;
+}
+.pl-bar {
+  stroke-width: 1.6;
+}
+.pl-ball {
+  fill: currentColor;
 }
 .preloader__word {
   display: flex;
@@ -513,25 +525,61 @@ a:focus-visible .roll > span {
 }
 .nav__brand {
   display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
   justify-self: start;
 }
-.nav__mark {
-  color: var(--accent);
-  transition: transform 0.8s var(--ease-out);
+
+/* ---------- Brand lockup: JJ monogram + name + descriptor ---------- */
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--text);
 }
-.nav__brand:hover .nav__mark {
-  transform: rotate(90deg);
+.monogram {
+  flex: none;
+  color: var(--text);
+  overflow: visible;
 }
-.wordmark {
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+.monogram__frame {
+  transition: stroke 0.5s var(--ease-out);
+}
+.monogram__letters {
+  transition: color 0.5s var(--ease-out);
+}
+.lockup__text {
+  display: grid;
+  gap: 0.32rem;
+  line-height: 1.1;
   white-space: nowrap;
 }
-.wordmark__dot {
+.lockup__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+.lockup__sub {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.27em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+a:hover .lockup .monogram,
+a:focus-visible .lockup .monogram {
   color: var(--accent);
+}
+a:hover .lockup .monogram__frame,
+a:focus-visible .lockup .monogram__frame {
+  stroke: var(--text);
+}
+.lockup--lg {
+  gap: 1.2rem;
+}
+.lockup--lg .lockup__name {
+  font-size: 1.05rem;
+}
+.lockup--lg .lockup__sub {
+  font-size: 0.64rem;
 }
 .nav__links ul {
   display: flex;
@@ -644,10 +692,26 @@ a:focus-visible .roll > span {
     grid-template-columns: 1fr auto;
   }
 }
+@media (max-width: 767px) {
+  .nav .monogram {
+    width: 36px;
+    height: 36px;
+  }
+  .nav .lockup {
+    gap: 0.75rem;
+  }
+  .nav .lockup__name {
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+  }
+  .nav .lockup__sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.22em;
+  }
+}
 @media (max-width: 380px) {
-  .wordmark {
-    font-size: 0.8rem;
-    letter-spacing: 0.16em;
+  .nav .lockup__sub {
+    display: none;
   }
   .nav__toggle-label {
     display: none;
@@ -1085,11 +1149,12 @@ a:focus-visible .roll > span {
 }
 .about__portrait img {
   position: absolute;
-  left: 0;
-  top: -6%;
+  inset: 0;
   width: 100%;
-  height: 112%;
+  height: 100%;
   object-fit: cover;
+  object-position: 50% 0;
+  transform-origin: 50% 20%;
 }
 .about__detail {
   position: absolute;
@@ -2137,25 +2202,6 @@ a.contact__v:hover {
 .footer__brand {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-}
-.footer__mark {
-  color: var(--accent);
-  flex: none;
-}
-.footer__brand p {
-  display: grid;
-  gap: 0.25rem;
-  line-height: 1.4;
-}
-.footer__brand strong {
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  font-size: 0.95rem;
-}
-.footer__brand span {
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 .footer__h {
   margin-bottom: 1rem;

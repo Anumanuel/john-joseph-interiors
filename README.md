@@ -29,18 +29,15 @@ Everything — including the `<head>` SEO tags and JSON-LD structured data — r
 
 ### Live site & domain
 
-The site is live at **https://anumanuel.github.io/john-joseph-interiors/** (GitHub Pages).
+The site is live at **https://john-joseph-interiors.vercel.app** (Vercel, connected to this GitHub repo).
 
 `siteConfig.seo.siteUrl` holds that address. It drives the canonical URL, Open Graph URLs, structured data
-**and the build's base path** (`/john-joseph-interiors/`). If you move to a custom domain, change only that
-value (e.g. `'https://www.johnjoseph.in'`) and redeploy.
+and the build's base path (any path in the URL). For a custom domain, add it in the Vercel dashboard
+(Project → Settings → Domains), change `siteUrl` to it (e.g. `'https://www.johnjoseph.in'`) and push.
 
-### Still to do
+### Optional
 
-1. **Replace the profile photo**: overwrite
-   `public/images/profile/john-joseph-profile-placeholder.jpg` (and the `.webp` next to it, or delete the
-   `webp` line in `siteConfig.profilePhoto`). Use a 4:5 portrait, about 1200×1500 px.
-2. **Optional — direct form delivery**: by default the enquiry form opens WhatsApp with the message
+- **Direct form delivery**: by default the enquiry form opens WhatsApp with the message
    pre-filled (the visitor presses send). To receive enquiries by email instead, create a free form endpoint
    (e.g. Formspree) and put its URL in `siteConfig.form.endpoint`. The site only shows "received" when that
    service confirms it.
@@ -53,8 +50,9 @@ media/enhanced/       full-resolution colour-corrected versions (JPEG) — reusa
 media/stock-source/   downloaded Pexels photos + CREDITS.md
 public/images/work/   optimised AVIF + WebP, several widths (generated)
 public/images/stock/  optimised stock (generated)
-public/images/profile/ profile placeholder
+public/images/profile/ John's portrait (from media/originals/john-joseph-portrait.jpg)
 public/og-image.jpg   link-preview image (1200×630)
+media/brand/          logo kit: JJ monogram (SVG/PNG, dark/light/tile), lockups, colours — see README there
 ```
 
 - `npm run images` re-runs the enhancement + optimisation pipeline (`scripts/process-images.mjs`).
@@ -62,7 +60,17 @@ public/og-image.jpg   link-preview image (1200×630)
   top of that script. Adjustments are conservative — nothing is generated or invented.
 - To add a project photo: copy it into `media/originals/<descriptive-name>.jpg`, add a line to `WORK` in the
   script, run `npm run images`, then add an entry to `src/data/projects.js`.
-- `node scripts/make-og.mjs` regenerates the Open Graph image.
+- To change the portrait: replace `media/originals/john-joseph-portrait.jpg`, adjust the crop in `portrait()`
+  inside the script if needed, and run `node scripts/process-images.mjs portrait`.
+- `node scripts/make-brand.mjs` regenerates the favicon, app icons, Open Graph image and the brand kit from
+  the monogram geometry in `src/data/brand.js`.
+
+## Brand
+
+The logo is a **JJ monogram**: two J's with ball terminals, the second stepped down like the levels of a
+tray ceiling, inside a square frame whose corner lines echo a ceiling seen in perspective. It appears in the
+navigation and footer lockups, is drawn line by line in the intro, and the solid bronze tile is used as the
+favicon/app icon. Colours: charcoal `#10100F`, ivory `#F4F0E8`, bronze `#C4A477`; typeface Poppins.
 
 ### Photos deliberately not used
 
@@ -74,19 +82,21 @@ public/og-image.jpg   link-preview image (1200×630)
 
 ## Deploying
 
-**GitHub Pages (current setup):** commit your changes, then run
+**Vercel (current setup):** the Vercel project is connected to the GitHub repo, so
 
 ```bash
-npm run deploy
+git push
 ```
 
-This builds the site and force-pushes `dist/` to the `gh-pages` branch, which GitHub Pages serves.
-Changes appear at the live link within a minute or two.
+to `main` deploys automatically (build settings live in `vercel.json`). Branches/pull requests get preview
+URLs. `npm run deploy` does a manual production deploy from this machine (after `npx vercel login`).
+`.vercelignore` keeps raw photos and `media/` from being uploaded.
+
+The old GitHub Pages address (`anumanuel.github.io/john-joseph-interiors`) now redirects to the Vercel site.
 
 The output in `dist/` is a plain static site, so it can also be hosted elsewhere (set `siteUrl` to match):
 
 - **Netlify**: build command `npm run build`, publish directory `dist`.
-- **Vercel**: framework preset "Vite", build `npm run build`, output `dist`.
 - **Cloudflare Pages**: build `npm run build`, output `dist`.
 - **Any web host / cPanel**: run `npm run build` locally and upload the *contents* of `dist/`.
 
@@ -114,10 +124,10 @@ npm run shots              # in another → .screenshots/
 src/
   components/  Preloader, Navbar, Hero, Marquee, About, Services, Portfolio, Lightbox,
                VisualBreak, Process, Contact, Footer, Cursor, Picture, Icons
-  data/        siteConfig.js, projects.js, services.js, images.generated.json
+  data/        siteConfig.js, projects.js, services.js, brand.js, images.generated.json
   hooks/       useScrollReveals.js (declarative data-reveal / data-split / data-parallax)
   lib/         gsap.js, smoothScroll.js, intro.js
   styles/      global.css, animations.css
   App.jsx, main.jsx, entry-server.jsx
-scripts/       process-images, prerender, make-og, screenshots, backup-originals
+scripts/       process-images, prerender, make-brand, screenshots, deploy, backup-originals
 ```

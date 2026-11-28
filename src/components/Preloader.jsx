@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from '../lib/gsap.js';
 import { markIntroDone } from '../lib/intro.js';
 import { siteConfig } from '../data/siteConfig.js';
+import { MONOGRAM } from './Icons.jsx';
 
 const LETTERS = siteConfig.wordmark.split('');
 
@@ -55,12 +56,15 @@ export default function Preloader() {
     const ctx = gsap.context(() => {
       gsap.set(q('.preloader__letter'), { yPercent: 110 });
       gsap.set(q('.preloader__mark path'), { drawSVG: '0%' });
+      gsap.set(q('.pl-ball'), { scale: 0, transformOrigin: '50% 50%' });
       gsap.set(q('.preloader__mark, .preloader__word, .preloader__bottom'), { visibility: 'visible' });
       const draw = gsap.timeline();
       draw
         .fromTo(q('.pl-outer'), { drawSVG: '50% 50%' }, { drawSVG: '0% 100%', duration: 1.1, ease: 'expo.inOut' })
-        .fromTo(q('.pl-diag'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.7, ease: 'power3.inOut', stagger: 0.06 }, 0.55)
-        .fromTo(q('.pl-inner'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.8, ease: 'power3.inOut' }, 0.95)
+        .fromTo(q('.pl-diag'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.6, ease: 'power3.inOut', stagger: 0.06 }, 0.5)
+        .fromTo(q('.pl-stem'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.9, ease: 'power3.inOut', stagger: 0.18 }, 0.6)
+        .fromTo(q('.pl-bar'), { drawSVG: '50% 50%' }, { drawSVG: '0% 100%', duration: 0.6, ease: 'power3.out', stagger: 0.18 }, 0.95)
+        .to(q('.pl-ball'), { scale: 1, duration: 0.5, ease: 'expo.out', stagger: 0.18 }, 1.35)
         .to(q('.preloader__letter'), { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.035 }, 0.6)
         .fromTo(q('.preloader__meta'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08 }, 0.3);
     }, el);
@@ -76,7 +80,12 @@ export default function Preloader() {
       ctx.add(() => {
         const out = gsap.timeline({ onComplete: finish });
         out
-          .to(q('.pl-light'), { opacity: 1, duration: 0.5, ease: 'power2.out' })
+          .to(q('.pl-letters'), {
+            color: '#F4F0E8',
+            filter: 'drop-shadow(0 0 6px rgba(196, 164, 119, 0.85))',
+            duration: 0.5,
+            ease: 'power2.out',
+          })
           .to(q('.preloader__mark'), { scale: 1.06, duration: 0.9, ease: 'expo.inOut' }, 0)
           .to(q('.preloader__letter'), { yPercent: -110, duration: 0.6, ease: 'expo.in', stagger: 0.02 }, 0.15)
           .to(q('.preloader__meta'), { autoAlpha: 0, duration: 0.4 }, 0.15)
@@ -96,14 +105,22 @@ export default function Preloader() {
   return (
     <div className="preloader" ref={root} aria-hidden="true">
       <div className="preloader__center">
-        <svg className="preloader__mark" viewBox="0 0 200 200" fill="none">
-          <rect className="pl-light" x="70" y="70" width="60" height="60" />
-          <path className="pl-outer" d="M20 20H180V180H20Z" />
-          <path className="pl-diag" d="M20 20 70 70" />
-          <path className="pl-diag" d="M180 20 130 70" />
-          <path className="pl-diag" d="M180 180 130 130" />
-          <path className="pl-diag" d="M20 180 70 130" />
-          <path className="pl-inner" d="M70 70H130V130H70Z" />
+        <svg className="preloader__mark" viewBox="0 0 64 64" fill="none">
+          <path className="pl-outer" d={MONOGRAM.frame} />
+          {MONOGRAM.ticks.map((d) => (
+            <path className="pl-diag" d={d} key={d} />
+          ))}
+          <g className="pl-letters">
+            {MONOGRAM.stems.map((d) => (
+              <path className="pl-stem" d={d} key={d} />
+            ))}
+            {MONOGRAM.bars.map((d) => (
+              <path className="pl-bar" d={d} key={d} />
+            ))}
+            {MONOGRAM.balls.map(([cx, cy]) => (
+              <circle className="pl-ball" cx={cx} cy={cy} r="2.8" key={cx} />
+            ))}
+          </g>
         </svg>
         <div className="preloader__word">
           {LETTERS.map((l, i) => (

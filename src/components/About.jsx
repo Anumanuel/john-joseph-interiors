@@ -12,7 +12,7 @@ export default function About() {
           <figure className="about__portrait" data-reveal="clip">
             <picture>
               {profilePhoto.webp && <source type="image/webp" srcSet={withBase(profilePhoto.webp)} />}
-              <img src={withBase(profilePhoto.src)} alt={profilePhoto.alt} width="1200" height="1500" loading="lazy" decoding="async" data-parallax="5" />
+              <img src={withBase(profilePhoto.src)} alt={profilePhoto.alt} width="1200" height="1500" loading="lazy" decoding="async" />
             </picture>
           </figure>
           <figure className="about__detail" data-reveal="clip">
