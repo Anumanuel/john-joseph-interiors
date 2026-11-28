@@ -66,7 +66,7 @@ export const siteConfig = {
     themeColor: '#10100F',
     // Paste the content value from Google Search Console / Bing Webmaster
     // Tools ("HTML tag" verification) to prove ownership. Leave empty if unused.
-    googleSiteVerification: '',
+    googleSiteVerification: 'AJYj8hVnf-D148xkqzmPgOQyL3dO4-O-MXgTqlWyvR0',
     bingSiteVerification: '',
   },
 };
