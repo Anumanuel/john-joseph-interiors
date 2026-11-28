@@ -21,7 +21,9 @@ export default function Hero() {
       }
 
       const splits = q('[data-hero-line]').map((el) =>
-        SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' })
+        // aria 'none': lines keep whole words, so the real text stays readable
+        // (an aria-label on a <span> is not allowed).
+        SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: 'none' })
       );
       const lines = splits.flatMap((s) => s.lines);
       gsap.set(q('[data-hero-line]'), { visibility: 'visible' });
