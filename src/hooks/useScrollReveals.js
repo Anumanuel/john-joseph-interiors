@@ -1,9 +1,6 @@
 import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
 import { onIntroDone } from '../lib/intro.js';
-
-// Run non-urgent work when the main thread is free (falls back to a timeout).
-const whenIdle = (fn) =>
-  'requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout: 1200 }) : window.setTimeout(fn, 200);
+import { whenIdle } from './useIdleGSAP.js';
 
 /**
  * Declarative scroll animations. Add attributes in JSX:

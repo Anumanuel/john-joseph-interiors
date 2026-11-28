@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import Picture from './Picture.jsx';
-import { gsap, SplitText, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
+import { gsap, SplitText, prefersReducedMotion } from '../lib/gsap.js';
+import { useIdleGSAP } from '../hooks/useIdleGSAP.js';
 
 /**
  * A cinematic pause. The section is taller than the viewport and its inner
@@ -10,7 +11,7 @@ import { gsap, SplitText, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
 export default function VisualBreak() {
   const root = useRef(null);
 
-  useGSAP(
+  useIdleGSAP(
     () => {
       if (prefersReducedMotion()) return;
       const q = gsap.utils.selector(root);

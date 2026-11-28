@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap.js';
+import { useIdleGSAP } from '../hooks/useIdleGSAP.js';
 import { Asterisk } from './Icons.jsx';
 import { expertise } from '../data/services.js';
 
@@ -12,7 +13,7 @@ export default function Marquee() {
   const root = useRef(null);
   const track = useRef(null);
 
-  useGSAP(
+  useIdleGSAP(
     () => {
       if (prefersReducedMotion()) return;
       const mobile = window.matchMedia('(max-width: 767px)').matches;

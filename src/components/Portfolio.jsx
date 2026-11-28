@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Plus } from 'lucide-react';
 import Picture, { imageMeta } from './Picture.jsx';
 import Lightbox from './Lightbox.jsx';
-import { gsap, Flip, ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
+import { gsap, Flip, ScrollTrigger, prefersReducedMotion } from '../lib/gsap.js';
+import { useIdleGSAP } from '../hooks/useIdleGSAP.js';
 import { filters, projects } from '../data/projects.js';
 
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -120,7 +121,7 @@ export default function Portfolio() {
   }, [applyFilter]);
 
   // Reveal each card's image the first time it scrolls into view.
-  useGSAP(
+  useIdleGSAP(
     () => {
       if (prefersReducedMotion()) return;
       ScrollTrigger.batch('.work-card__inner', {

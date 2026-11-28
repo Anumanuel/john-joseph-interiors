@@ -1,13 +1,14 @@
 import { useRef } from 'react';
 import Picture from './Picture.jsx';
-import { ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
+import { ScrollTrigger, prefersReducedMotion } from '../lib/gsap.js';
+import { useIdleGSAP } from '../hooks/useIdleGSAP.js';
 import { processSteps } from '../data/services.js';
 
 export default function Process() {
   const root = useRef(null);
 
   // A progress line fills as you read through the steps; each step lights up as it is reached.
-  useGSAP(
+  useIdleGSAP(
     () => {
       const steps = root.current.querySelectorAll('.step');
       const track = root.current.querySelector('.steps');

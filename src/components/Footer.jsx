@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap.js';
+import { gsap, prefersReducedMotion } from '../lib/gsap.js';
+import { useIdleGSAP } from '../hooks/useIdleGSAP.js';
 import { scrollToTarget } from '../lib/smoothScroll.js';
 import { Lockup, WhatsAppIcon } from './Icons.jsx';
 import { siteConfig, telHref, whatsappHref } from '../data/siteConfig.js';
@@ -11,7 +12,7 @@ const GIANT = siteConfig.wordmark.split('');
 export default function Footer() {
   const root = useRef(null);
 
-  useGSAP(
+  useIdleGSAP(
     () => {
       if (prefersReducedMotion()) return;
       const q = gsap.utils.selector(root);
